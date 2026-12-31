@@ -18,12 +18,9 @@ Source code and local mocks are not equivalent to demonstrated cloud execution.
 | Dependency failure handling | 6 | Injected timeout/failure with safe fallback; ML failure stops FM | Verified: simulated timeout and safe fallback |
 | Architecture diagram | 3 | [Architecture](architecture.md) | Written |
 | Repository, config and instructions | 3 | [README](../README.md), [decision note](technical-decision-note.md), reproducible fixtures | Written and cloud execution verified |
-| Demonstration and evidence | 4 | Video ≤5 min plus evidence links | Pending |
+| Demonstration and evidence | 4 | [Final video evidence index](final-demonstration.md); 4:45 demonstration plus source and execution evidence | Video recorded and checked; submission/access pending |
 | **Total** | **100** | | |
 
 [Verified deployment and application evidence](../evidence/deployment-demo-2026-12-31.md) and [evaluation evidence](../evidence/pipeline-guardrail-2026-12-31.md).
 
-Proposed video: briefly show native pipeline gate and approved registry, then
-separate CD run and authenticated versioned inference; execute the CLI with
-successful managed FM guidance and show one failure or safety scenario.
-Upload evidence outside video for any remaining criteria.
+The final video demonstrates the release gate and local rejection, approved registry and separate CD, authenticated inference, live managed FM, simulated failure cases and live guardrail intervention. The [final video evidence index](final-demonstration.md) maps chapters to the supporting repository evidence.
