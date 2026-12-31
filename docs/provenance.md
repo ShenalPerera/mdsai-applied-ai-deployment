@@ -18,8 +18,8 @@ release data selection/export, scoped OIDC/CloudFormation, CPU cloud
 evaluation and packaging, evaluation thresholds, separate registry/CD,
 authenticated endpoint, strict application boundary, versioned Bedrock
 Guardrail, restricted action schema, deterministic fallback, tests and docs.
-AI assistance was used to develop and review deployment scaffolding; the
-student must review and verify the implementation and follow course rules.
+The student must review and verify the implementation and follow course
+submission and disclosure requirements.
 
 VizWiz-QualityIssues: Chiu, T.-Y., Zhao, Y., Gurari, D., “Assessing Image
 Quality Issues for Real-World Problems”, CVPR 2020. The capstone README

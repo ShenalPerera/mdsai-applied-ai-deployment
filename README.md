@@ -8,7 +8,7 @@ This small prototype reuses the student's [assistive photography capstone](https
 
 - AWS identity stack deployed and both OIDC roles verified.
 - Workload CloudFormation stack successfully deployed (student-reported).
-- Evaluation export prepared in Colab (student-reported prior privacy approval).
+- Evaluation export prepared in Colab (student-reported prior privacy approval), checksum-verified and uploaded with the checkpoint to S3 (student-provided logs).
 - Model release, deployment, foundation-model client and guarded fallback code ready; 20 local tests passed.
 - **Pending actual cloud pipeline run, registry approval, endpoint invocation, real negative-control evaluation, managed guardrail and integrated Bedrock demo.** Do not claim those until their evidence is recorded.
 
@@ -31,6 +31,7 @@ This small prototype reuses the student's [assistive photography capstone](https
 - [Successful GitHub OIDC smoke test](evidence/oidc-smoke-2026-12-31.md)
 - [Workload stack](evidence/workload-stack-2026-12-31.md)
 - [Dataset preparation](evidence/data-preparation-2026-12-31.md)
+- [Input artifact upload](evidence/s3-upload-2026-12-31.md)
 - [Local tests](evidence/local-tests-2026-12-31.md)
 
 The capstone repository remains unchanged. Checkpoints, raw or identifying
