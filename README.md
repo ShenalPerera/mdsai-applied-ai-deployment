@@ -2,30 +2,30 @@
 
 Applied AI Deployment continuous assessment — MSc in Data Science and AI, University of Moratuwa.
 
-This small prototype reuses the student's [assistive photography capstone](https://github.com/ShenalPerera/mdsai-capstone-2026) EfficientNet-B0 checkpoint. A SageMaker pipeline evaluates, gates and registers it; a separate GitHub Actions workflow deploys explicitly approved packages. The authenticated CLI calls the deployed model and uses managed Bedrock to prioritize safe corrective guidance.
+This small prototype reuses the [assistive photography capstone](https://github.com/ShenalPerera/mdsai-capstone-2026) EfficientNet-B0 checkpoint. A SageMaker pipeline evaluates, gates and registers it; a separate GitHub Actions workflow deploys explicitly approved packages. The authenticated CLI calls the deployed model and uses managed Bedrock to prioritize safe corrective guidance.
 
 ## Status
 
 - AWS identity stack deployed and both OIDC roles verified.
-- Workload CloudFormation stack successfully deployed (student-reported).
-- Evaluation export prepared in Colab (student-reported prior privacy approval), checksum-verified and uploaded with the checkpoint to S3 (student-provided logs).
+- Workload CloudFormation stack deployed; [CloudShell record](evidence/workload-stack-2026-12-31.md).
+- Evaluation export prepared in Colab using reported prior privacy screening; checkpoint and dataset upload recorded in [S3 input evidence](evidence/s3-upload-2026-12-31.md).
 - 20 local tests passed; the real local random-head negative control failed all three release criteria.
 - Native SageMaker pipeline passed; registry version 2 explicitly approved and deployed. Authenticated inference verified against the exact package and checkpoint.
 - Live Bedrock integration, live fabricated-PII guardrail probe, and simulated invalid-output and provider-failure fallback tests passed.
 - Version 2 numerical evaluation results captured and verified against the original report.
-- Final demonstration recorded (4:45, 1080p); [video evidence index](docs/final-demonstration.md). Submission, lecturer access and endpoint cleanup remain to be confirmed.
+- Final demonstration recorded (4:45, 1080p); [video evidence index](docs/final-demonstration.md).
 
 ## Run
 
-1. [Project proposal](docs/proposal.md) — confirm it has been submitted as required.
-2. [AWS identity setup](infra/README.md), then [workload stack](infra/WORKLOAD.md).
-3. [Release dataset preparation](scripts/RELEASE_DATA.md) and [training-free pipeline and CD execution](infra/RELEASE.md).
-4. [Local negative-control evaluation](src/ml/README.md).
-5. [Foundation model, guardrail and CLI demonstration](src/app/README.md).
-6. Capture evidence and [delete the endpoint](infra/RELEASE.md) and other resources after assessment evidence has been captured.
+1. [AWS identity setup](infra/README.md) and [workload stack](infra/WORKLOAD.md).
+2. [Release dataset preparation](scripts/RELEASE_DATA.md) and [pipeline/CD execution](infra/RELEASE.md).
+3. [Local negative-control evaluation](src/ml/README.md).
+4. [Foundation model, guardrail and CLI demonstration](src/app/README.md).
+5. [Resource teardown](infra/RELEASE.md) after completing inference and evidence collection.
 
 ## Evidence and design
 
+- [Original project proposal](docs/proposal.md)
 - [Architecture diagram](docs/architecture.md)
 - [Technical decision note](docs/technical-decision-note.md)
 - [Assessment evidence matrix](docs/evidence-matrix.md)
@@ -40,7 +40,7 @@ This small prototype reuses the student's [assistive photography capstone](https
 - [Version 2 cloud evaluation report](evidence/cloud-evaluation-v2.json)
 - [Verified release v2, deployment and application demo](evidence/deployment-demo-2026-12-31.md)
 - [Five-minute demo guide](docs/demo-guide.md)
-- [Final video evidence index and submission checklist](docs/final-demonstration.md)
+- [Final demonstration and evidence index](docs/final-demonstration.md)
 
 The capstone repository remains unchanged. Checkpoints, raw or identifying
 dataset images, review records and credentials must not be committed.

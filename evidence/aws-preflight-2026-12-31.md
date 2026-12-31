@@ -1,8 +1,8 @@
 # AWS preflight — 2026-12-31
 
-Source: student-provided AWS console screenshots and CloudShell command results. This is a redacted summary of observed preflight and identity-provisioning results; no ML workload or endpoint has been deployed.
+Source: AWS console screenshots and CloudShell command output. This redacted record covers preflight and identity provisioning before ML workload deployment.
 
-Region: `ap-south-1` (Mumbai). The project console and both SageMaker AI and Bedrock console pages loaded. The student showed a free-plan balance of USD 100; confirm that the selected project is covered by that balance before provisioning.
+Region: `ap-south-1` (Mumbai). The project console and both SageMaker AI and Bedrock console pages loaded. The console showed a free-plan credit balance of USD 100 at preflight; this is not a verification of billing coverage.
 
 | Read-only check | Observed result |
 |---|---|
@@ -30,8 +30,8 @@ A quota or active profile is not proof of permission or of successful resource a
 
 ## Bedrock runtime smoke test (same date)
 
-Student ran `aws bedrock-runtime converse` against `apac.amazon.nova-micro-v1:0`, with a synthetic prompt requesting one short tip for a blurry image, `maxTokens=40` and `temperature=0.2`. The request returned HTTP/API success and relevant text about camera stability. Reported input/output/total tokens: 10/40/50; service latency 536 ms. Stop reason: `max_tokens`, and the reply was truncated. This verifies an invocation path from the student's CloudShell identity, **not** a complete application integration, validated structured response, guardrail, safe fallback, or deployment-role authorization. Subsequent integration must validate response completeness and safety before displaying approved guidance.
+The CloudShell smoke test invoked `aws bedrock-runtime converse` against `apac.amazon.nova-micro-v1:0`, with a synthetic prompt requesting one short tip for a blurry image, `maxTokens=40` and `temperature=0.2`. The request returned HTTP/API success and relevant text about camera stability. Reported input/output/total tokens: 10/40/50; service latency 536 ms. Stop reason: `max_tokens`, and the reply was truncated. This verifies an invocation path from the CloudShell identity, **not** a complete application integration, validated structured response, guardrail, safe fallback, or deployment-role authorization. Subsequent integration must validate response completeness and safety before displaying approved guidance.
 
 ## Identity bootstrap deployment (same date)
 
-The student downloaded the version-controlled `infra/github-oidc.json`, validated it with `aws cloudformation validate-template`, and received the expected `CAPABILITY_NAMED_IAM` requirement. The following `aws cloudformation deploy` reported `Successfully created/updated stack - assistive-photo-identity` in `ap-south-1`. `describe-stacks` returned `PipelineRoleArn`, `ProviderArn`, and `DeploymentRoleArn`; redacted resource names: `assistive-photo-pipeline-oidc`, `token.actions.githubusercontent.com`, and `assistive-photo-deploy-oidc`. No credentials or account identifiers recorded. These roles are identity-only; the GitHub Actions STS smoke run and workload permissions are still pending.
+The version-controlled `infra/github-oidc.json` was validated with `aws cloudformation validate-template` and returned the expected `CAPABILITY_NAMED_IAM` requirement. The following `aws cloudformation deploy` reported `Successfully created/updated stack - assistive-photo-identity` in `ap-south-1`. `describe-stacks` returned `PipelineRoleArn`, `ProviderArn`, and `DeploymentRoleArn`; redacted resource names: `assistive-photo-pipeline-oidc`, `token.actions.githubusercontent.com`, and `assistive-photo-deploy-oidc`. No credentials or account identifiers recorded. These roles are identity-only; the GitHub Actions STS smoke run and workload permissions had not yet been verified at preflight. Subsequent results are recorded in [OIDC smoke evidence](oidc-smoke-2026-12-31.md) and [deployment evidence](deployment-demo-2026-12-31.md).

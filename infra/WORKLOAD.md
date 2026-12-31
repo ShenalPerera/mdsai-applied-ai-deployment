@@ -26,6 +26,5 @@ The workload stack was deployed and scoped corrections were applied during the r
 an error; diagnose the reported action/resource first.
 
 No raw university-drive material, secrets or unscreened data should be uploaded.
-Keep any prior privacy-screening record as private evidence; do not claim a
-new review when reusing an existing one. Do not create an endpoint until the
+Prior privacy-screening records remain private; reuse of earlier screening does not constitute a new review. Do not create an endpoint until the
 pipeline registers a passing package and the package has been explicitly approved.
