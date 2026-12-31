@@ -1,6 +1,6 @@
 # Source provenance and reuse plan
 
-Planning record only; no external implementation code has yet been copied into this repository.
+The ML inference-only model, raw decode/letterbox and output order have been adapted from the student's capstone; no workshop implementation code has yet been copied into this repository.
 
 | Source | Snapshot | Intended reuse |
 |---|---|---|
@@ -13,3 +13,10 @@ Both workshop archives contain MIT licences; preserve their copyright and permis
 Dataset attribution to retain: VizWiz-QualityIssues — Chiu, T.-Y., Zhao, Y., Gurari, D., “Assessing Image Quality Issues for Real-World Problems”, CVPR 2020. The capstone README identifies CC BY 4.0; confirm dataset terms and approved use before transfer, and document privacy screening. Store manifests or download/setup instructions, not raw images in this repository.
 
 Checkpoint: capstone README links a separate approximately 16 MB `best.pt` file. Download/verify the trusted artifact and record SHA-256 before packaging; it has not been retrieved or verified for this assignment.
+
+
+### Implemented capstone adaptations
+
+- `src/ml/model.py`: inference-only EfficientNet-B0 architecture and input normalisation adapted from `src/models/cnn.py` and `src/app/demo.py` at the pinned snapshot. Strict checkpoint load with recorded expected hash; no downloaded pretrained weights.
+- `src/ml/preprocessing.py`: same LANCZOS resize, mean-colour padding and raw orientation from `src/data/cache.py` and `src/features/classical.py`; new byte/pixel limits, format checks and metadata stripping.
+- `src/ml/contract.py` and `src/ml/gate.py`: fixed seven-code order, score threshold and AP/precision/recall logic derived from `src/models/classical.py`, `src/data/splits.py` and `src/models/metrics.py`; new release thresholds and minimum class support. `src/ml/evaluate.py` is new deployment assessment code. Local synthetic tests are not performance evidence.

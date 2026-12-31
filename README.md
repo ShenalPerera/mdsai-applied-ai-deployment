@@ -8,7 +8,7 @@ Extend the existing [assistive photography capstone](https://github.com/ShenalPe
 
 ## Project status
 
-**Repository bootstrap and AWS preflight.** The student verified SageMaker/IAM listing, quotas, and a direct synthetic Bedrock invocation. The identity-only CloudFormation stack was successfully deployed; the manual GitHub Actions STS test is prepared but not yet executed. No ML model is deployed, no workload infrastructure has been provisioned, and no model evaluation or application safety tests have been run.
+**AWS identity verified; ML release implementation underway.** The student verified SageMaker/IAM listing, quotas, and a direct synthetic Bedrock invocation. The identity-only CloudFormation stack was successfully deployed; both manual GitHub Actions STS identity jobs passed. No ML model is deployed, no workload infrastructure has been provisioned, and actual model evaluation and application safety tests have not yet been run. Initial synthetic unit tests for preprocessing and the release gate passed.
 
 - [Project proposal](docs/proposal.md) — draft for submission; approval/status not yet confirmed.
 - [Architecture and implementation plan](docs/implementation-plan.md)
@@ -16,6 +16,9 @@ Extend the existing [assistive photography capstone](https://github.com/ShenalPe
 - [Source provenance and reuse plan](docs/provenance.md)
 - [AWS preflight and Bedrock smoke-test evidence](evidence/aws-preflight-2026-12-31.md)
 - [AWS identity bootstrap instructions](infra/README.md)
+- [Successful OIDC test evidence](evidence/oidc-smoke-2026-12-31.md)
+- [ML release evaluation instructions](src/ml/README.md)
+- [Synthetic unit test evidence](evidence/local-unit-checks-2026-12-31.md)
 
 ## Planned repository layout
 
