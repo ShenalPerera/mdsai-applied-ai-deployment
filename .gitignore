@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Assignment-specific: local data, model artifacts and secrets
+/data/
+/checkpoints/
+/artifacts/
+/models/
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.tar.gz
+*.pem
+*.key
+.env.*
+!.env.example
+.aws/
+.aws-sam/

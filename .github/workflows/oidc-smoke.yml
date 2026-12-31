@@ -1,0 +1,34 @@
+name: AWS OIDC identity smoke test
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  identity:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        role_var: [AWS_PIPELINE_ROLE_ARN, AWS_DEPLOY_ROLE_ARN]
+    steps:
+      - name: Validate repository variable
+        env:
+          ROLE_ARN: ${{ vars[matrix.role_var] }}
+        run: |
+          if [[ -z "$ROLE_ARN" ]]; then
+            echo 'Required repository role variable is missing.' >&2
+            exit 1
+          fi
+      - name: Assume scoped AWS role via GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26e071d42e0343502
+        with:
+          role-to-assume: ${{ vars[matrix.role_var] }}
+          aws-region: ap-south-1
+          role-session-name: github-oidc-smoke
+          role-duration-seconds: 900
+          mask-aws-account-id: true
+      - name: Verify caller identity
+        run: aws sts get-caller-identity --query Arn --output text --no-cli-pager
