@@ -36,4 +36,4 @@ aws cloudformation wait stack-delete-complete --stack-name assistive-photo-ident
 
 ## Subsequent stages
 
-S3/ECR resources, scoped pipeline/deployment/execution permissions, registry and evaluation pipeline, Bedrock guardrails, endpoint templates and associated cleanup will be added before workload deployment. Confirm billing coverage and data approval, verify the checkpoint, and agree an upper cost target before provisioning compute. No SageMaker jobs or endpoints have been provisioned.
+The [workload stack](WORKLOAD.md), native evaluation pipeline and separate [approved-model deployment](RELEASE.md), and [Bedrock guardrail and application](../src/app/README.md) have been implemented. See [verified release and deployment evidence](../evidence/deployment-demo-2026-12-31.md). Confirm billing coverage and data approval before new compute is provisioned; cleanup remains to be confirmed.

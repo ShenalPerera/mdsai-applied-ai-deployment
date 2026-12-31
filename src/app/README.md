@@ -9,7 +9,7 @@ Download the repository ZIP and upload it to CloudShell; unpack and cd into
 the repository root. Confirm the AWS caller is your project account. Install
 the client libraries only if imports fail:
 ```bash
-python3 -c 'import boto3; import PIL' || python3 -m pip install --user boto3 Pillow
+python3 -c 'import boto3; import PIL' || python3 -m pip install boto3 Pillow
 ```
 
 Create the managed guardrail and published version:

@@ -1,6 +1,6 @@
 # Model release implementation — candidate evaluation
 
-The architecture, output order, padding, resize and normalisation come from the student's existing capstone. No ImageNet weights are downloaded; the original seed-42 fine-tuned state dict is loaded strictly, after verifying its expected SHA-256. The dataset is not downloaded automatically or committed. PyTorch/torchvision execution and checkpoint compatibility have not yet been verified in this repository.
+The architecture, output order, padding, resize and normalisation come from the student's existing capstone. No ImageNet weights are downloaded; the original seed-42 fine-tuned state dict is loaded strictly, after verifying its expected SHA-256. The dataset is not downloaded automatically or committed. Checkpoint compatibility and actual evaluation were verified by the local negative control and successful cloud releases; see [version 2 evidence](../../evidence/deployment-demo-2026-12-31.md).
 
 ## Required inputs (local/private)
 
@@ -36,4 +36,4 @@ python -m src.ml.evaluate --checkpoint checkpoints/best.pt \
 
 Use the same command with `--bad-candidate --output artifacts/local-negative-control.json` to evaluate an actual underperforming candidate with deterministic randomised heads on the same dataset. The diagnostic candidate must never be registered; if it unexpectedly passes the metric gate, investigate instead of claiming rejection.
 
-The evaluation records the per-label metrics, aggregate gates, checkpoint hash, manifest hash and registration eligibility. A successful process exit alone is not a passing gate. The future SageMaker pipeline must condition registration on all thresholds and valid measured output. No model artifact or result from a synthetic test should be passed off as actual model evaluation.
+The evaluation records the per-label metrics, aggregate gates, checkpoint hash, manifest hash and registration eligibility. A successful process exit alone is not a passing gate. The [SageMaker pipeline](../../infra/pipeline_definition.py) conditions registration on all thresholds and valid measured output. No model artifact or result from a synthetic test should be passed off as actual model evaluation.

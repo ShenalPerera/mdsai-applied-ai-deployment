@@ -24,4 +24,4 @@ The following results were supplied from actual student CloudShell execution aft
 
 ## Limitations and remaining steps
 
-Evidence demonstrates a working prototype, not clinical or accessibility validation. The 213-image release set is label-supplemented capstone validation reuse and not independent. The simulated provider failures are not evidence of an actual provider outage. Video, final submission and endpoint cleanup remain to be confirmed.
+Evidence demonstrates a working prototype, not clinical or accessibility validation. The 213-image release set is label-supplemented capstone validation reuse and not independent. The simulated provider failures are not evidence of an actual provider outage. The final video has been recorded and checked (see [video evidence index](../docs/final-demonstration.md)). Final submission, lecturer access and endpoint cleanup remain unconfirmed.

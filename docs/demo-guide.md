@@ -1,5 +1,7 @@
 # Demonstration guide (maximum five minutes)
 
+This is the original recording guide. For the actual final video timestamps and supporting evidence, use the [final demonstration index](final-demonstration.md).
+
 Record the actual screens; use the synthetic fixture only. Hide credentials, raw dataset photos and private identifying information. Do not claim an independently held-out test set or a live rollback.
 
 | Time | Show and explain |

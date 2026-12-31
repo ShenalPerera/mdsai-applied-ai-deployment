@@ -22,8 +22,7 @@ processing job names (the pipeline role is restricted to the processing-job
 prefixes); the roles do not have administrative privileges. CI does not approve
 models and CD does not register models.
 
-The source template passed local JSON parsing; actual CloudFormation validation
-and deployment are pending. Do not attach broader policies to work around
+The workload stack was deployed and scoped corrections were applied during the release and deployment runs; see [workload evidence](../evidence/workload-stack-2026-12-31.md) and [version 2 evidence](../evidence/deployment-demo-2026-12-31.md). Do not attach broader policies to work around
 an error; diagnose the reported action/resource first.
 
 No raw university-drive material, secrets or unscreened data should be uploaded.
