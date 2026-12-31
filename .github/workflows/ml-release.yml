@@ -1,0 +1,82 @@
+name: Evaluate and register ML candidate
+on:
+  workflow_dispatch:
+    inputs:
+      manifest_sha256:
+        description: SHA-256 of the approved evaluation manifest.csv
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: assistive-photo-ml-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ap-south-1
+      MANIFEST_SHA: ${{ inputs.manifest_sha256 }}
+      RELEASE_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Assume pipeline role
+        uses: aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26e071d42e0343502
+        with:
+          role-to-assume: ${{ vars.AWS_PIPELINE_ROLE_ARN }}
+          aws-region: ap-south-1
+          role-session-name: ml-release
+          role-duration-seconds: 3600
+          mask-aws-account-id: true
+      - name: Validate input artifacts and build immutable image
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$MANIFEST_SHA" =~ ^[0-9a-f]{64}$ ]]
+          ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+          BUCKET="assistive-photo-$ACCOUNT-$AWS_REGION"
+          CHECKPOINT=$(python -c 'import json; print(json.load(open("config/release.json"))["model"]["checkpoint_sha256"])')
+          aws s3api head-object --bucket "$BUCKET" --key "inputs/checkpoint/$CHECKPOINT/best.pt" >/dev/null
+          aws s3api head-object --bucket "$BUCKET" --key "inputs/eval/$MANIFEST_SHA/manifest.csv" >/dev/null
+          aws s3api head-object --bucket "$BUCKET" --key "inputs/eval/$MANIFEST_SHA/selection.json" >/dev/null
+          REPO="$ACCOUNT.dkr.ecr.$AWS_REGION.amazonaws.com/assistive-photo"
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$ACCOUNT.dkr.ecr.$AWS_REGION.amazonaws.com"
+          if ! aws ecr describe-images --repository-name assistive-photo --image-ids "imageTag=$RELEASE_COMMIT" >/dev/null 2>&1; then
+            docker build --platform linux/amd64 -t "$REPO:$RELEASE_COMMIT" .
+            docker push "$REPO:$RELEASE_COMMIT"
+          fi
+          DIGEST=$(aws ecr describe-images --repository-name assistive-photo --image-ids "imageTag=$RELEASE_COMMIT" --query 'imageDetails[0].imageDigest' --output text)
+          python infra/pipeline_definition.py --bucket "$BUCKET" --image "$REPO@$DIGEST" --role "arn:aws:iam::$ACCOUNT:role/assistive-photo-pipeline-execution" --manifest-sha "$MANIFEST_SHA" --git-sha "$RELEASE_COMMIT" > pipeline.json
+          echo "role=arn:aws:iam::$ACCOUNT:role/assistive-photo-pipeline-execution" >> "$GITHUB_OUTPUT"
+      - name: Create or update native pipeline and execute
+        id: execute
+        env:
+          ROLE: ${{ steps.prepare.outputs.role }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          NAME=assistive-photo-release
+          if aws sagemaker describe-pipeline --pipeline-name "$NAME" >/dev/null 2>&1; then
+            aws sagemaker update-pipeline --pipeline-name "$NAME" --role-arn "$ROLE" --pipeline-definition file://pipeline.json
+          else
+            aws sagemaker create-pipeline --pipeline-name "$NAME" --role-arn "$ROLE" --pipeline-definition file://pipeline.json
+          fi
+          EXECUTION=$(aws sagemaker start-pipeline-execution --pipeline-name "$NAME" --pipeline-execution-display-name "release-${GITHUB_RUN_ID}" --query PipelineExecutionArn --output text)
+          echo "arn=$EXECUTION" >> "$GITHUB_OUTPUT"
+          echo "Pipeline execution: $EXECUTION"
+          for attempt in $(seq 1 65); do
+            STATUS=$(aws sagemaker describe-pipeline-execution --pipeline-execution-arn "$EXECUTION" --query PipelineExecutionStatus --output text)
+            echo "Status: $STATUS"
+            case "$STATUS" in
+              Succeeded) break ;;
+              Failed|Stopped) aws sagemaker list-pipeline-execution-steps --pipeline-execution-arn "$EXECUTION"; exit 1 ;;
+            esac
+            sleep 30
+          done
+          aws sagemaker list-pipeline-execution-steps --pipeline-execution-arn "$EXECUTION"
+          [[ "$STATUS" == Succeeded ]]
