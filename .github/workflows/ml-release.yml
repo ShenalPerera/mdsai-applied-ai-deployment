@@ -47,9 +47,13 @@ jobs:
           REPO="$ACCOUNT.dkr.ecr.$AWS_REGION.amazonaws.com/assistive-photo"
           aws ecr get-login-password | docker login --username AWS --password-stdin "$ACCOUNT.dkr.ecr.$AWS_REGION.amazonaws.com"
           if ! aws ecr describe-images --repository-name assistive-photo --image-ids "imageTag=$RELEASE_COMMIT" >/dev/null 2>&1; then
-            docker build --platform linux/amd64 -t "$REPO:$RELEASE_COMMIT" .
-            docker push "$REPO:$RELEASE_COMMIT"
+            docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
+              --output "type=image,name=$REPO:$RELEASE_COMMIT,push=true,oci-mediatypes=false" .
           fi
+          # SageMaker hosting requires a single image manifest, not an OCI index.
+          MEDIA_TYPE=$(aws ecr describe-images --repository-name assistive-photo --image-ids "imageTag=$RELEASE_COMMIT" --query 'imageDetails[0].imageManifestMediaType' --output text)
+          echo "Image manifest media type: $MEDIA_TYPE"
+          [[ "$MEDIA_TYPE" == "application/vnd.docker.distribution.manifest.v2+json" ]]
           DIGEST=$(aws ecr describe-images --repository-name assistive-photo --image-ids "imageTag=$RELEASE_COMMIT" --query 'imageDetails[0].imageDigest' --output text)
           python infra/pipeline_definition.py --bucket "$BUCKET" --image "$REPO@$DIGEST" --role "arn:aws:iam::$ACCOUNT:role/assistive-photo-pipeline-execution" --manifest-sha "$MANIFEST_SHA" --git-sha "$RELEASE_COMMIT" > pipeline.json
           echo "role=arn:aws:iam::$ACCOUNT:role/assistive-photo-pipeline-execution" >> "$GITHUB_OUTPUT"

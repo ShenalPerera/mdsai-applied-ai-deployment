@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "n": 213,
+  "score_threshold": 0.5,
+  "min_class_support": 10,
+  "metrics": {
+    "macro_ap": 0.2385060549120482,
+    "unrec_recall": 0.40540540540540543,
+    "unrec_precision": 0.1875
+  },
+  "thresholds": {
+    "macro_ap": 0.6,
+    "unrec_recall": 0.75,
+    "unrec_precision": 0.45
+  },
+  "checks": {
+    "macro_ap": false,
+    "unrec_recall": false,
+    "unrec_precision": false
+  },
+  "passed": false,
+  "per_label": {
+    "BLR": {
+      "ap": 0.38259406458348677,
+      "precision": 0.34285714285714286,
+      "recall": 0.26373626373626374,
+      "f1": 0.2981366459627329,
+      "positives": 91,
+      "negatives": 122
+    },
+    "BRT": {
+      "ap": 0.08281069541615832,
+      "precision": 0.07246376811594203,
+      "recall": 0.22727272727272727,
+      "f1": 0.10989010989010989,
+      "positives": 22,
+      "negatives": 191
+    },
+    "DRK": {
+      "ap": 0.19146293183833557,
+      "precision": 0.15254237288135594,
+      "recall": 0.9,
+      "f1": 0.2608695652173913,
+      "positives": 20,
+      "negatives": 193
+    },
+    "FRM": {
+      "ap": 0.503470352537726,
+      "precision": 0.532051282051282,
+      "recall": 0.7217391304347827,
+      "f1": 0.6125461254612546,
+      "positives": 115,
+      "negatives": 98
+    },
+    "OBS": {
+      "ap": 0.06850780834336566,
+      "precision": 0.04672897196261682,
+      "recall": 0.25,
+      "f1": 0.07874015748031496,
+      "positives": 20,
+      "negatives": 193
+    },
+    "ROT": {
+      "ap": 0.20219047675321702,
+      "precision": 0.1702127659574468,
+      "recall": 0.5581395348837209,
+      "f1": 0.2608695652173913,
+      "positives": 43,
+      "negatives": 170
+    },
+    "UNREC": {
+      "ap": 0.22955880989109176,
+      "precision": 0.1875,
+      "recall": 0.40540540540540543,
+      "f1": 0.2564102564102564,
+      "positives": 37,
+      "negatives": 176
+    }
+  },
+  "checkpoint_sha256": "be715bd931505647e1889fa1aea56cfc38206184040246773cbd83a623b0528e",
+  "manifest_sha256": "936b63456edefd48d3827ab7ac8a67e589944bf9c0f428d7bc1593f74718c8fe",
+  "candidate": "randomised-heads-local-negative-control",
+  "eligible_for_registration": false
+}

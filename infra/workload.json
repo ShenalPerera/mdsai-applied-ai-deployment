@@ -280,6 +280,7 @@
                 {
                   "Effect": "Allow",
                   "Action": [
+                    "sagemaker:CreateModelPackageGroup",
                     "sagemaker:DescribeModelPackageGroup"
                   ],
                   "Resource": [
