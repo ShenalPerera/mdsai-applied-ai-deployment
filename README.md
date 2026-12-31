@@ -12,7 +12,7 @@ This small prototype reuses the student's [assistive photography capstone](https
 - 20 local tests passed; the real local random-head negative control failed all three release criteria.
 - Native SageMaker pipeline passed; registry version 2 explicitly approved and deployed. Authenticated inference verified against the exact package and checkpoint.
 - Live Bedrock integration, live fabricated-PII guardrail probe, and simulated invalid-output and provider-failure fallback tests passed.
-- Final video, submission, version 2 numeric evaluation report capture and endpoint cleanup remain to be confirmed.
+- Version 2 numerical evaluation results captured and verified against the original report; final video, submission and endpoint cleanup remain to be confirmed.
 
 ## Run
 
@@ -36,6 +36,7 @@ This small prototype reuses the student's [assistive photography capstone](https
 - [Input artifact upload](evidence/s3-upload-2026-12-31.md)
 - [Local tests](evidence/local-tests-2026-12-31.md)
 - [Pipeline, original evaluation and guardrail](evidence/pipeline-guardrail-2026-12-31.md)
+- [Version 2 cloud evaluation report](evidence/cloud-evaluation-v2.json)
 - [Verified release v2, deployment and application demo](evidence/deployment-demo-2026-12-31.md)
 - [Five-minute demo guide](docs/demo-guide.md)
 

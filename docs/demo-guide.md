@@ -5,7 +5,7 @@ Record the actual screens; use the synthetic fixture only. Hide credentials, raw
 | Time | Show and explain |
 |---|---|
 | 0:00–0:30 | Use case, reuse of trained EfficientNet-B0; architecture diagram; deployment focus. |
-| 0:30–1:20 | GitHub release run 52926195659, SageMaker pipeline and true evaluation gate; evaluation report and local random-head negative control (v1 macro AP 0.756 vs 0.239, recall 0.865 vs 0.405, precision 0.471 vs 0.188); regression set, not independent. Retrieve v2 report before attributing exact values to v2. |
+| 0:30–1:20 | GitHub release run 52926195659, SageMaker pipeline and true evaluation gate; evaluation report and local random-head negative control (v2 macro AP 0.756 vs 0.239, recall 0.865 vs 0.405, precision 0.471 vs 0.188); regression set, not independent. Version 2 actual S3 report is recorded in evidence/cloud-evaluation-v2.json. |
 | 1:20–2:05 | Registry model version 2 Approved, separate CD run 52927334755 attempt 2; trace endpoint to package and validated signed inference. Explain rollback to a previously verified, still-approved version; v1 is not compatible with hosting. |
 | 2:05–3:20 | CloudShell run live demo; show real Bedrock request ID, validated RETAKE, allowlisted scores and app-owned guidance; original image goes only to SageMaker. |
 | 3:20–4:30 | Run invalid-output, provider-failure and guardrail-probe; explicitly distinguish injected failures from the live managed guardrail. Show fallback reasons and GUARDRAIL_INTERVENED. |
