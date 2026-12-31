@@ -1,6 +1,6 @@
 # AWS preflight — 2026-12-31
 
-Source: student-provided AWS console screenshots and CloudShell command results. This is a redacted summary of observed results, not evidence of provisioned or deployed resources.
+Source: student-provided AWS console screenshots and CloudShell command results. This is a redacted summary of observed preflight and identity-provisioning results; no ML workload or endpoint has been deployed.
 
 Region: `ap-south-1` (Mumbai). The project console and both SageMaker AI and Bedrock console pages loaded. The student showed a free-plan balance of USD 100; confirm that the selected project is covered by that balance before provisioning.
 
@@ -26,8 +26,12 @@ The Service Quotas command temporarily returned `TooManyRequestsException` but a
 - Bedrock: `apac.amazon.nova-micro-v1:0` through Converse. The profile may route inference within APAC, so send only validated numerical quality scores and allowlisted preferences, never raw images or identifiers.
 - GitHub Actions: repository-specific OIDC trust and short-lived role credentials; no static keys.
 
-A quota or active profile is not proof of permission or of successful resource allocation. No AWS create/update call was evidenced in this session. A subsequent Bedrock invocation succeeded as documented below. Remaining checks: same-project billing coverage, Guardrails availability, scoped IAM creation, actual processing job, endpoint deployment, and cleanup. No account identifiers or credentials are recorded here.
+A quota or active profile is not proof of permission or of successful resource allocation. A subsequent Bedrock invocation and identity-only CloudFormation deployment succeeded as documented below. Remaining checks: same-project billing coverage, Guardrails availability, GitHub STS role assumption, scoped workload IAM policies, actual processing job, endpoint deployment, and cleanup. No account identifiers or credentials are recorded here.
 
 ## Bedrock runtime smoke test (same date)
 
 Student ran `aws bedrock-runtime converse` against `apac.amazon.nova-micro-v1:0`, with a synthetic prompt requesting one short tip for a blurry image, `maxTokens=40` and `temperature=0.2`. The request returned HTTP/API success and relevant text about camera stability. Reported input/output/total tokens: 10/40/50; service latency 536 ms. Stop reason: `max_tokens`, and the reply was truncated. This verifies an invocation path from the student's CloudShell identity, **not** a complete application integration, validated structured response, guardrail, safe fallback, or deployment-role authorization. Subsequent integration must validate response completeness and safety before displaying approved guidance.
+
+## Identity bootstrap deployment (same date)
+
+The student downloaded the version-controlled `infra/github-oidc.json`, validated it with `aws cloudformation validate-template`, and received the expected `CAPABILITY_NAMED_IAM` requirement. The following `aws cloudformation deploy` reported `Successfully created/updated stack - assistive-photo-identity` in `ap-south-1`. `describe-stacks` returned `PipelineRoleArn`, `ProviderArn`, and `DeploymentRoleArn`; redacted resource names: `assistive-photo-pipeline-oidc`, `token.actions.githubusercontent.com`, and `assistive-photo-deploy-oidc`. No credentials or account identifiers recorded. These roles are identity-only; the GitHub Actions STS smoke run and workload permissions are still pending.
