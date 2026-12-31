@@ -1,6 +1,6 @@
 # Model release implementation — candidate evaluation
 
-The architecture, output order, padding, resize and normalisation come from the student's existing capstone. No ImageNet weights are downloaded; the original seed-42 fine-tuned state dict is loaded strictly, after verifying its expected SHA-256. The dataset is not downloaded automatically or committed. Checkpoint compatibility and actual evaluation were verified by the local negative control and successful cloud releases; see [version 2 evidence](../../evidence/deployment-demo-2026-12-31.md).
+The architecture, output order, padding, resize and normalisation come from the existing capstone. No ImageNet weights are downloaded; the original seed-42 fine-tuned state dict is loaded strictly, after verifying its expected SHA-256. The dataset is not downloaded automatically or committed. Checkpoint compatibility and actual evaluation were verified by the local negative control and successful cloud releases; see [version 2 evidence](../../evidence/deployment-demo-2026-12-31.md).
 
 ## Required inputs (local/private)
 

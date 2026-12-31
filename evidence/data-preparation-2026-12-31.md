@@ -1,10 +1,6 @@
-# Evaluation release-set preparation (student-reported)
+# Evaluation release-set preparation
 
-2026-12-31, university Drive / Colab. The student reported prior capstone
-privacy screening and ran the bulk reuse/export process rather than a new
-manual screen. The earlier review was not independently audited here.
-Do not claim a fresh 213-image review. AWS transfer requires permission
-and no real identifying information, as stated in the assignment.
+2026-12-31, university Drive / Colab. The export reused reported prior capstone privacy screening rather than conducting a new manual review. The earlier review was not independently audited. Transfer requires applicable permissions and exclusion of real identifying information.
 
 Reported export: 213 prepared, 213 approved under prior screening, 0 rejected;
 capstone validation half of val.json, partition seed 42, selection seed 20261231.
@@ -27,4 +23,4 @@ Manifest SHA-256: `936b63456edefd48d3827ab7ac8a67e589944bf9c0f428d7bc1593f74718c
 
 All labels exceed the predeclared minimum class counts. This is evidence
 of dataset preparation, not model performance or proof of approval provenance.
-Source filenames, reviews, raw images and PII must not be in repository.
+Source filenames, review records, raw images and PII are excluded from version control.

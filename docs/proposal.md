@@ -1,5 +1,5 @@
 # Project proposal
 
-Status: prepared for submission; submission and any lecturer feedback are not yet recorded.
+Original project proposal.
 
 This project proposes a cloud-native AI-assisted photography service for blind and low-vision users, extending an existing image quality assessment model developed during my MSc capstone project. The system will use a custom EfficientNet-B0 model deployed on Amazon SageMaker to assess image usability and identify photographic quality issues, while a managed foundation model accessed through Amazon Bedrock will provide accessible corrective guidance based on validated prediction results. The prototype will use a privacy-screened subset of the publicly available VizWiz-QualityIssues dataset, subject to approval, together with synthetic test cases. AWS will be used to demonstrate automated model evaluation, registration, approval, CI/CD deployment, authenticated inference and secure foundation model integration. A potential failure scenario is the unavailability of the foundation model or the generation of unsafe guidance, which could prevent users from receiving appropriate corrective instructions. To mitigate this, the application will validate outputs, apply safety guardrails and provide predefined corrective guidance as a controlled fallback.

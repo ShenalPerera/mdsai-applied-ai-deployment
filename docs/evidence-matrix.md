@@ -1,7 +1,6 @@
 # Assessment evidence matrix
 
-Record actual run links and evidence only after each criterion is verified.
-Source code and local mocks are not equivalent to demonstrated cloud execution.
+This matrix maps each assessment criterion to implementation and recorded execution evidence. Local mock tests are distinguished from live AWS execution.
 
 | Criterion | Marks | Evidence | Current status |
 |---|---:|---|---|
@@ -18,7 +17,7 @@ Source code and local mocks are not equivalent to demonstrated cloud execution.
 | Dependency failure handling | 6 | Injected timeout/failure with safe fallback; ML failure stops FM | Verified: simulated timeout and safe fallback |
 | Architecture diagram | 3 | [Architecture](architecture.md) | Written |
 | Repository, config and instructions | 3 | [README](../README.md), [decision note](technical-decision-note.md), reproducible fixtures | Written and cloud execution verified |
-| Demonstration and evidence | 4 | [Final video evidence index](final-demonstration.md); 4:45 demonstration plus source and execution evidence | Video recorded and checked; submission/access pending |
+| Demonstration and evidence | 4 | [Final video evidence index](final-demonstration.md); 4:45 demonstration plus source and execution evidence | Recorded and checked |
 | **Total** | **100** | | |
 
 [Verified deployment and application evidence](../evidence/deployment-demo-2026-12-31.md) and [evaluation evidence](../evidence/pipeline-guardrail-2026-12-31.md).

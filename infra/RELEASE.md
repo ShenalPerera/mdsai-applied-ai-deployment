@@ -2,7 +2,7 @@
 
 Existing trained EfficientNet-B0 checkpoint; no retraining step. The workshop's
 MIT-licensed native SageMaker pipeline definition pattern is adapted for the
-image quality release; evaluation and inference code reuses the student capstone.
+image quality release; evaluation and inference code reuses the capstone.
 
 Prerequisites: deployed workload stack, verified OIDC smoke workflow, credits in
 the project account, and authorized evaluation dataset (no raw PII, only
@@ -43,7 +43,7 @@ Manually review the release report and approve only the correct passing package:
 ```bash
 aws sagemaker list-model-packages --model-package-group-name assistive-photo-quality --region ap-south-1 --query 'ModelPackageSummaryList[].[ModelPackageArn,ModelApprovalStatus,ModelPackageStatus]' --output table
 # Set VERSION after verifying its evaluation report:
-VERSION=2  # Verified deployable release in this assessment; adjust for future releases.
+VERSION=2  # Verified deployable release; adjust for future releases.
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
 PACKAGE="arn:aws:sagemaker:ap-south-1:$ACCOUNT:model-package/assistive-photo-quality/$VERSION"
 aws sagemaker update-model-package --model-package-arn "$PACKAGE" --model-approval-status Approved --region ap-south-1
@@ -60,8 +60,8 @@ Rollback: identify the previous known-good approved package and its recorded
 checkpoint/config and inference baseline, then dispatch the same CD workflow
 with its explicit registry version. Verify the endpoint config, model's package
 ARN, checkpoint SHA and synthetic inference output. If the previous version is
-no longer approved, stop and escalate; do not bypass the approval gate. A live
-rollback is not required by the assessment. Version 1 was approved but failed hosting compatibility; do not treat it as a known-good rollback target. Version 2 is the first verified deployable release.
+no longer approved, stop and escalate; do not bypass the approval gate. Live
+rollback has not been executed. Version 1 was approved but failed hosting compatibility; do not treat it as a known-good rollback target. Version 2 is the first verified deployable release.
 
 After recording evidence (including the managed FM scenario), delete the
 endpoint to stop ongoing inference instance charges:

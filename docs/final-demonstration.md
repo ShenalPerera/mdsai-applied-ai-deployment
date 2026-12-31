@@ -1,6 +1,6 @@
-# Final demonstration and submission checklist
+# Final demonstration
 
-**Video:** Applied_AI_Deployment_Final.mp4 (to be submitted separately via the course submission mechanism; not stored in Git). Duration 4:45.248, 1920 × 1080, 30 fps; 35,432,670 bytes. Final export SHA-256: `91a597d31d8defe401745a93e1eab92f713cf7cbc6d319bf4a955afe9b94b8c6`. Final file was checked for decodability, duration and sampled visual evidence. Submission itself has not been confirmed.
+**Video:** Applied_AI_Deployment_Final.mp4 (separate MP4 artifact; not stored in Git). Duration 4:45.248, 1920 × 1080, 30 fps; 35,432,670 bytes. Final export SHA-256: `91a597d31d8defe401745a93e1eab92f713cf7cbc6d319bf4a955afe9b94b8c6`. Final file was checked for decodability, duration and sampled visual evidence.
 
 | Video time (approx.) | Demonstrated topic | Supporting evidence |
 |---|---|---|
@@ -14,12 +14,5 @@
 
 ## Limitations
 
-The 213-image regression set is a label-supplemented reuse of capstone validation data, not independent testing. Previous privacy screening is student-reported, not a fresh review. Simulated provider faults are not real service outages. The guardrail probe uses fabricated PII. Version 1 did not host successfully and is not a rollback target. Rollback is a documented procedure, not an executed test. The video demonstrates a working prototype, not validated accessibility outcomes.
+The 213-image regression set is a label-supplemented reuse of capstone validation data, not independent testing. Prior privacy screening was reported rather than independently re-verified for this release. Simulated provider faults are not real service outages. The guardrail probe uses fabricated PII. Version 1 did not host successfully and is not a rollback target. Rollback is a documented procedure, not an executed test. The video demonstrates a working prototype, not validated accessibility outcomes.
 
-## Before submission
-
-- Confirm the proposal submission status in the course system; the [proposal](proposal.md) is available here.
-- Ensure the assessor can access this private repository, including Actions run evidence. Do not publish private data, credentials or artifacts.
-- Submit the repository link and final video as instructed by the course; verify that the uploaded video opens and is under five minutes.
-- Retain evidence and [clean up the provisioned endpoint and resources](../infra/RELEASE.md) after evidence capture; confirm any remaining charges. Do not assume resources have been deleted.
-- Follow the course rules for attribution and disclosure; see [source provenance](provenance.md).
