@@ -4,6 +4,8 @@ The architecture, output order, padding, resize and normalisation come from the 
 
 ## Required inputs (local/private)
 
+Follow [Colab release dataset preparation](../../scripts/RELEASE_DATA.md) for a deterministic, label-supplemented subset and explicit privacy screening.
+
 1. Obtain the original trusted `best.pt` from the capstone's documented Google Drive link and record its SHA-256.
 2. Prepare a fixed privacy-screened and licence-compliant regression dataset, with positive and negative support for every output. Do not use real personal information, sensitive photos, or identifying filenames. Use local aliases and strip metadata **without** applying EXIF orientation. Document the selected partition, screening, label origin (>=2 votes), and dataset limitations. This is a regression set, not a newly independent holdout.
 3. Create `manifest.csv` with one row per unique image, exactly these columns:
