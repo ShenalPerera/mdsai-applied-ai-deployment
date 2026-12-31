@@ -6,7 +6,7 @@ Source code and local mocks are not equivalent to demonstrated cloud execution.
 | Criterion | Marks | Evidence | Current status |
 |---|---:|---|---|
 | Automated cloud ML pipeline | 10 | [DAG](../infra/pipeline_definition.py) and successful execution | Verified: v2 pipeline succeeded |
-| Evaluation gate and local failure test | 10 | Actual evaluation JSON, passing registry branch and real local random-head rejection | Verified: v1 report and local negative control; v2 gate true |
+| Evaluation gate and local failure test | 10 | Actual evaluation JSON, passing registry branch and real local random-head rejection | Verified: [v2 report](../evidence/cloud-evaluation-v2.json) and local negative control; v2 gate true |
 | Registry versioning and approval | 10 | Package ARN, evaluation link, explicit approval | Verified: v1 and v2 created, v2 Approved |
 | Separate CI/CD deployment | 10 | [CD workflow](../.github/workflows/deploy-approved.yml) and successful exact version deployment | Verified: v2 CD attempt 2 succeeded |
 | Authenticated inference and model verification | 7 | Signed inference, linked deployed model/config/package and returned checkpoint hash | Verified: exact v2 package and checkpoint, signed inference |
