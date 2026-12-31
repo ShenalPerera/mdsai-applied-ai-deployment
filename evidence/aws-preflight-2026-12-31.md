@@ -26,4 +26,8 @@ The Service Quotas command temporarily returned `TooManyRequestsException` but a
 - Bedrock: `apac.amazon.nova-micro-v1:0` through Converse. The profile may route inference within APAC, so send only validated numerical quality scores and allowlisted preferences, never raw images or identifiers.
 - GitHub Actions: repository-specific OIDC trust and short-lived role credentials; no static keys.
 
-A quota or active profile is not proof of permission or of successful resource allocation. No create/update call or model invocation was evidenced in this session. Remaining checks: same-project billing coverage, Bedrock invocation, Guardrails availability, scoped IAM creation, actual processing job, endpoint deployment, and cleanup. No account identifiers or credentials are recorded here.
+A quota or active profile is not proof of permission or of successful resource allocation. No AWS create/update call was evidenced in this session. A subsequent Bedrock invocation succeeded as documented below. Remaining checks: same-project billing coverage, Guardrails availability, scoped IAM creation, actual processing job, endpoint deployment, and cleanup. No account identifiers or credentials are recorded here.
+
+## Bedrock runtime smoke test (same date)
+
+Student ran `aws bedrock-runtime converse` against `apac.amazon.nova-micro-v1:0`, with a synthetic prompt requesting one short tip for a blurry image, `maxTokens=40` and `temperature=0.2`. The request returned HTTP/API success and relevant text about camera stability. Reported input/output/total tokens: 10/40/50; service latency 536 ms. Stop reason: `max_tokens`, and the reply was truncated. This verifies an invocation path from the student's CloudShell identity, **not** a complete application integration, validated structured response, guardrail, safe fallback, or deployment-role authorization. Subsequent integration must validate response completeness and safety before displaying approved guidance.
