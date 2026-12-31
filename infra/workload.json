@@ -635,7 +635,9 @@
               "Action": [
                 "sagemaker:CreateEndpointConfig",
                 "sagemaker:DescribeEndpointConfig",
-                "sagemaker:AddTags"
+                "sagemaker:AddTags",
+                "sagemaker:CreateEndpoint",
+                "sagemaker:UpdateEndpoint"
               ],
               "Resource": [
                 {
