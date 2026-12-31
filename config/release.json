@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "model": {
+    "architecture": "efficientnet-b0-two-head",
+    "source": "student-provided capstone best.pt",
+    "source_repository": "https://github.com/ShenalPerera/mdsai-capstone-2026",
+    "source_commit": "e407c2c14b384bc1f8fc1cd091a32387883f3633",
+    "checkpoint_filename": "best.pt",
+    "checkpoint_sha256": "be715bd931505647e1889fa1aea56cfc38206184040246773cbd83a623b0528e",
+    "checkpoint_size_bytes": 16364523,
+    "output_order": [
+      "BLR",
+      "BRT",
+      "DRK",
+      "FRM",
+      "OBS",
+      "ROT",
+      "UNREC"
+    ],
+    "runtime_verified": false
+  },
+  "release_gate": {
+    "macro_ap": 0.6,
+    "unrec_recall": 0.75,
+    "unrec_precision": 0.45,
+    "min_class_support": 10,
+    "score_threshold": 0.5
+  },
+  "aws": {
+    "region": "ap-south-1",
+    "processing_instance": "ml.t3.large",
+    "endpoint_instance": "ml.m5.large",
+    "bedrock_inference_profile": "apac.amazon.nova-micro-v1:0"
+  }
+}

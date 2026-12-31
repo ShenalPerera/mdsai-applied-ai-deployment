@@ -1,0 +1,99 @@
+name: Deploy explicitly approved model
+on:
+  workflow_dispatch:
+    inputs:
+      model_version:
+        description: Approved SageMaker Model Registry version number
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: assistive-photo-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ap-south-1
+      VERSION: ${{ inputs.model_version }}
+      ENDPOINT: assistive-photo-quality
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Assume separate deployment role
+        uses: aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26e071d42e0343502
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ap-south-1
+          role-session-name: approved-model-deployment
+          role-duration-seconds: 3600
+          mask-aws-account-id: true
+      - name: Confirm an approved, completed registry version
+        id: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[1-9][0-9]{0,8}$ ]]
+          ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+          PACKAGE="arn:aws:sagemaker:$AWS_REGION:$ACCOUNT:model-package/assistive-photo-quality/$VERSION"
+          aws sagemaker describe-model-package --model-package-name "$PACKAGE" > package.json
+          python - <<'PY'
+          import json, re
+          p=json.load(open("package.json"))
+          assert p["ModelApprovalStatus"] == "Approved", "Package must be manually approved"
+          assert p["ModelPackageStatus"] == "Completed", "Registry package is not ready"
+          assert re.fullmatch(r"[0-9a-f]{64}", p["CustomerMetadataProperties"]["CheckpointSHA256"])
+          assert re.fullmatch(r"[0-9a-f]{64}", p["CustomerMetadataProperties"]["ManifestSHA256"])
+          assert len(p["InferenceSpecification"]["Containers"]) == 1
+          assert "@sha256:" in p["InferenceSpecification"]["Containers"][0]["Image"]
+          print("Approved registry version confirmed:", p["ModelPackageVersion"])
+          PY
+          echo "package=$PACKAGE" >> "$GITHUB_OUTPUT"
+          echo "role=arn:aws:iam::$ACCOUNT:role/assistive-photo-serving-execution" >> "$GITHUB_OUTPUT"
+      - name: Deploy registry package, not arbitrary model artifacts
+        id: release
+        env:
+          PACKAGE: ${{ steps.candidate.outputs.package }}
+          SERVING_ROLE: ${{ steps.candidate.outputs.role }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          MODEL="assistive-photo-v$VERSION-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          CONFIG="$MODEL"
+          INSTANCE=$(python -c 'import json; print(json.load(open("config/release.json"))["aws"]["endpoint_instance"])')
+          aws sagemaker create-model --model-name "$MODEL" --execution-role-arn "$SERVING_ROLE" --primary-container "ModelPackageName=$PACKAGE" --enable-network-isolation
+          aws sagemaker create-endpoint-config --endpoint-config-name "$CONFIG" --production-variants "VariantName=Primary,ModelName=$MODEL,InitialInstanceCount=1,InstanceType=$INSTANCE,InitialVariantWeight=1.0"
+          # Check approval again immediately before switching the endpoint.
+          [[ $(aws sagemaker describe-model-package --model-package-name "$PACKAGE" --query ModelApprovalStatus --output text) == Approved ]]
+          if aws sagemaker describe-endpoint --endpoint-name "$ENDPOINT" >/dev/null 2>&1; then
+            aws sagemaker describe-endpoint --endpoint-name "$ENDPOINT" --query 'EndpointConfigName' --output text
+            aws sagemaker update-endpoint --endpoint-name "$ENDPOINT" --endpoint-config-name "$CONFIG"
+          else
+            aws sagemaker create-endpoint --endpoint-name "$ENDPOINT" --endpoint-config-name "$CONFIG"
+          fi
+          aws sagemaker wait endpoint-in-service --endpoint-name "$ENDPOINT"
+          [[ $(aws sagemaker describe-endpoint --endpoint-name "$ENDPOINT" --query EndpointConfigName --output text) == "$CONFIG" ]]
+          [[ $(aws sagemaker describe-endpoint-config --endpoint-config-name "$CONFIG" --query 'ProductionVariants[0].ModelName' --output text) == "$MODEL" ]]
+          [[ $(aws sagemaker describe-model --model-name "$MODEL" --query 'PrimaryContainer.ModelPackageName' --output text) == "$PACKAGE" ]]
+          echo "Verified endpoint -> $CONFIG -> $MODEL -> $PACKAGE"
+      - name: Authenticated inference and response validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tests/fixtures/generate_image.py synthetic.png
+          aws sagemaker-runtime invoke-endpoint --endpoint-name "$ENDPOINT" --content-type image/png --accept application/json --body fileb://synthetic.png response.json
+          python - <<'PY'
+          import json, math
+          d=json.load(open("response.json"))
+          p=json.load(open("package.json"))
+          assert d["schema_version"] == 1
+          assert d["checkpoint_sha256"] == p["CustomerMetadataProperties"]["CheckpointSHA256"]
+          assert set(d["scores"]) == {"BLR","BRT","DRK","FRM","OBS","ROT","UNREC"}
+          assert all(type(x) in (float,int) and math.isfinite(x) and 0<=x<=1 for x in d["scores"].values())
+          assert type(d["retake"]) is bool and d["retake"] == (d["scores"]["UNREC"] >= 0.5)
+          print(json.dumps(d, indent=2))
+          PY

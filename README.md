@@ -2,32 +2,37 @@
 
 Applied AI Deployment continuous assessment — MSc in Data Science and AI, University of Moratuwa.
 
-## Purpose
+This small prototype reuses the student's [assistive photography capstone](https://github.com/ShenalPerera/mdsai-capstone-2026) EfficientNet-B0 checkpoint. A SageMaker pipeline evaluates, gates and registers it; a separate GitHub Actions workflow deploys explicitly approved packages. The authenticated CLI calls the deployed model and uses managed Bedrock to prioritize safe corrective guidance.
 
-Extend the existing [assistive photography capstone](https://github.com/ShenalPerera/mdsai-capstone-2026) into a small, secure cloud deployment prototype for blind and low-vision users. Reuse the fine-tuned EfficientNet-B0 checkpoint and image-quality logic; demonstrate an automated model release lifecycle, authenticated inference and safe managed foundation-model integration on AWS.
+## Status
 
-## Project status
+- AWS identity stack deployed and both OIDC roles verified.
+- Workload CloudFormation stack successfully deployed (student-reported).
+- Evaluation export prepared in Colab (student-reported prior privacy approval), checksum-verified and uploaded with the checkpoint to S3 (student-provided logs).
+- Model release, deployment, foundation-model client and guarded fallback code ready; 20 local tests passed.
+- **Pending actual cloud pipeline run, registry approval, endpoint invocation, real negative-control evaluation, managed guardrail and integrated Bedrock demo.** Do not claim those until their evidence is recorded.
 
-**Repository bootstrap and AWS preflight.** The student verified SageMaker/IAM listing, quotas, and a direct synthetic Bedrock invocation. The identity-only CloudFormation stack was successfully deployed; the manual GitHub Actions STS test is prepared but not yet executed. No ML model is deployed, no workload infrastructure has been provisioned, and no model evaluation or application safety tests have been run.
+## Run
 
-- [Project proposal](docs/proposal.md) — draft for submission; approval/status not yet confirmed.
-- [Architecture and implementation plan](docs/implementation-plan.md)
+1. [Project proposal](docs/proposal.md) — confirm it has been submitted as required.
+2. [AWS identity setup](infra/README.md), then [workload stack](infra/WORKLOAD.md).
+3. [Release dataset preparation](scripts/RELEASE_DATA.md) and [training-free pipeline and CD execution](infra/RELEASE.md).
+4. [Local negative-control evaluation](src/ml/README.md).
+5. [Foundation model, guardrail and CLI demonstration](src/app/README.md).
+6. Capture evidence and [delete the endpoint](infra/RELEASE.md) and other resources after assessment evidence has been captured.
+
+## Evidence and design
+
+- [Architecture diagram](docs/architecture.md)
+- [Technical decision note](docs/technical-decision-note.md)
 - [Assessment evidence matrix](docs/evidence-matrix.md)
-- [Source provenance and reuse plan](docs/provenance.md)
-- [AWS preflight and Bedrock smoke-test evidence](evidence/aws-preflight-2026-12-31.md)
-- [AWS identity bootstrap instructions](infra/README.md)
+- [Provenance, licenses and reused code](docs/provenance.md)
+- [AWS preflight and direct Bedrock smoke test](evidence/aws-preflight-2026-12-31.md)
+- [Successful GitHub OIDC smoke test](evidence/oidc-smoke-2026-12-31.md)
+- [Workload stack](evidence/workload-stack-2026-12-31.md)
+- [Dataset preparation](evidence/data-preparation-2026-12-31.md)
+- [Input artifact upload](evidence/s3-upload-2026-12-31.md)
+- [Local tests](evidence/local-tests-2026-12-31.md)
 
-## Planned repository layout
-
-| Path | Purpose |
-|---|---|
-| `src/ml/` | Model preparation, evaluation and serving adapter |
-| `src/app/` | Inference orchestration, privacy, Bedrock adapter and guarded fallback |
-| `infra/` | Version-controlled cloud infrastructure and SageMaker pipeline |
-| `tests/` | Local evaluation-gate, inference, privacy, schema and failure tests |
-| `tests/fixtures/` | Synthetic, non-identifying test inputs |
-| `.github/workflows/` | Manual OIDC smoke test; separate ML CI and approved-model deployment workflows to be added |
-| `docs/` | Proposal, architecture, technical decision note and evidence links |
-| `evidence/` | Sanitised evidence index; no raw photos or secrets |
-
-The capstone repository remains unchanged. Model checkpoints, downloaded datasets, credentials and unredacted logs must not be committed. See the plan for the AWS account and proposal prerequisites before provisioning resources.
+The capstone repository remains unchanged. Checkpoints, raw or identifying
+dataset images, review records and credentials must not be committed.

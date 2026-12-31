@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!src/
+!src/ml/
+!src/ml/*.py
+!config/
+!config/release.json
+!infra/
+!infra/entrypoint.sh
