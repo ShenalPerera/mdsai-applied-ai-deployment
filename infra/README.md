@@ -2,7 +2,7 @@
 
 ## Stage 1: GitHub identity bootstrap
 
-Status: template and manually triggered GitHub Actions workflow authored, not deployed/tested yet. This creates only an IAM OIDC provider and two named IAM roles. No workload policies are attached; the roles cannot run SageMaker or create resources until separately scoped permissions are added.
+Status: the identity-only CloudFormation stack was successfully deployed in Mumbai; the manually triggered GitHub Actions workflow is authored but not run yet. This creates only an IAM OIDC provider and two named IAM roles. No workload policies are attached; the roles cannot run SageMaker or create resources until separately scoped permissions are added.
 
 The OIDC trust requires the exact `main` branch in this repository and the STS audience. For this newly created GitHub repository, use the immutable subject (owner/repository numeric IDs) described in [GitHub's AWS OIDC documentation](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws). Both roles deliberately share the same branch-level trust for this prototype; separate workflow permissions will be scoped by AWS policies, and the deployment workflow will require the exact manually approved model package. This does not enforce separation of individual GitHub workflows at the identity-provider level.
 
