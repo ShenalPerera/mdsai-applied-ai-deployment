@@ -43,7 +43,7 @@ Manually review the release report and approve only the correct passing package:
 ```bash
 aws sagemaker list-model-packages --model-package-group-name assistive-photo-quality --region ap-south-1 --query 'ModelPackageSummaryList[].[ModelPackageArn,ModelApprovalStatus,ModelPackageStatus]' --output table
 # Set VERSION after verifying its evaluation report:
-VERSION=1
+VERSION=2  # Verified deployable release in this assessment; adjust for future releases.
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
 PACKAGE="arn:aws:sagemaker:ap-south-1:$ACCOUNT:model-package/assistive-photo-quality/$VERSION"
 aws sagemaker update-model-package --model-package-arn "$PACKAGE" --model-approval-status Approved --region ap-south-1
@@ -61,7 +61,7 @@ checkpoint/config and inference baseline, then dispatch the same CD workflow
 with its explicit registry version. Verify the endpoint config, model's package
 ARN, checkpoint SHA and synthetic inference output. If the previous version is
 no longer approved, stop and escalate; do not bypass the approval gate. A live
-rollback is not required by the assessment.
+rollback is not required by the assessment. Version 1 was approved but failed hosting compatibility; do not treat it as a known-good rollback target. Version 2 is the first verified deployable release.
 
 After recording evidence (including the managed FM scenario), delete the
 endpoint to stop ongoing inference instance charges:
@@ -74,5 +74,4 @@ aws sagemaker wait endpoint-deleted --endpoint-name assistive-photo-quality --re
 Delete unused endpoint configurations and model entities after verifying no
 endpoint references them. Retain intended registry and artifact evidence only
 as long as necessary. The stack retains S3/ECR/registry resources deliberately.
-Actual build, cloud run, package approval, inference and cost remain unverified
-until demonstrated; no success is asserted by this document.
+Actual release and inference evidence is linked in the root README. Cleanup and cost have not yet been confirmed.

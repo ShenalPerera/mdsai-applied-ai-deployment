@@ -9,8 +9,10 @@ This small prototype reuses the student's [assistive photography capstone](https
 - AWS identity stack deployed and both OIDC roles verified.
 - Workload CloudFormation stack successfully deployed (student-reported).
 - Evaluation export prepared in Colab (student-reported prior privacy approval), checksum-verified and uploaded with the checkpoint to S3 (student-provided logs).
-- Model release, deployment, foundation-model client and guarded fallback code ready; 20 local tests passed.
-- **Pending actual cloud pipeline run, registry approval, endpoint invocation, real negative-control evaluation, managed guardrail and integrated Bedrock demo.** Do not claim those until their evidence is recorded.
+- 20 local tests passed; the real local random-head negative control failed all three release criteria.
+- Native SageMaker pipeline passed; registry version 2 explicitly approved and deployed. Authenticated inference verified against the exact package and checkpoint.
+- Live Bedrock integration, live fabricated-PII guardrail probe, and simulated invalid-output and provider-failure fallback tests passed.
+- Final video, submission, version 2 numeric evaluation report capture and endpoint cleanup remain to be confirmed.
 
 ## Run
 
@@ -33,6 +35,9 @@ This small prototype reuses the student's [assistive photography capstone](https
 - [Dataset preparation](evidence/data-preparation-2026-12-31.md)
 - [Input artifact upload](evidence/s3-upload-2026-12-31.md)
 - [Local tests](evidence/local-tests-2026-12-31.md)
+- [Pipeline, original evaluation and guardrail](evidence/pipeline-guardrail-2026-12-31.md)
+- [Verified release v2, deployment and application demo](evidence/deployment-demo-2026-12-31.md)
+- [Five-minute demo guide](docs/demo-guide.md)
 
 The capstone repository remains unchanged. Checkpoints, raw or identifying
 dataset images, review records and credentials must not be committed.
