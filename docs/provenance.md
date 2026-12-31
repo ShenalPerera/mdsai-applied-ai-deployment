@@ -12,7 +12,7 @@ Both workshop archives contain MIT licences; preserve their copyright and permis
 
 Dataset attribution to retain: VizWiz-QualityIssues — Chiu, T.-Y., Zhao, Y., Gurari, D., “Assessing Image Quality Issues for Real-World Problems”, CVPR 2020. The capstone README identifies CC BY 4.0; confirm dataset terms and approved use before transfer, and document privacy screening. Store manifests or download/setup instructions, not raw images in this repository.
 
-Checkpoint: capstone README links a separate approximately 16 MB `best.pt` file. Download/verify the trusted artifact and record SHA-256 before packaging; it has not been retrieved or verified for this assignment.
+Checkpoint: capstone README links a separate approximately 16 MB `best.pt` file. Student supplied the original `best.pt` for the assignment, and its archive integrity and static state-dict keys were inspected. The expected SHA-256 is in `config/release.json`; see `evidence/checkpoint-inspection-2026-12-31.md`. Runtime compatibility and accuracy remain unverified. Do not publish the checkpoint or raw dataset files.
 
 
 ### Implemented capstone adaptations
