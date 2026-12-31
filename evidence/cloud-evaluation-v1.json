@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "n": 213,
+  "score_threshold": 0.5,
+  "min_class_support": 10,
+  "metrics": {
+    "macro_ap": 0.7563683712935382,
+    "unrec_recall": 0.8648648648648649,
+    "unrec_precision": 0.47058823529411764
+  },
+  "thresholds": {
+    "macro_ap": 0.6,
+    "unrec_recall": 0.75,
+    "unrec_precision": 0.45
+  },
+  "checks": {
+    "macro_ap": true,
+    "unrec_recall": true,
+    "unrec_precision": true
+  },
+  "passed": true,
+  "per_label": {
+    "BLR": {
+      "ap": 0.8729904349940448,
+      "precision": 0.8571428571428571,
+      "recall": 0.7252747252747253,
+      "f1": 0.7857142857142857,
+      "positives": 91,
+      "negatives": 122
+    },
+    "BRT": {
+      "ap": 0.7445470557078293,
+      "precision": 0.475,
+      "recall": 0.8636363636363636,
+      "f1": 0.6129032258064516,
+      "positives": 22,
+      "negatives": 191
+    },
+    "DRK": {
+      "ap": 0.6551450439281153,
+      "precision": 0.3409090909090909,
+      "recall": 0.75,
+      "f1": 0.46875,
+      "positives": 20,
+      "negatives": 193
+    },
+    "FRM": {
+      "ap": 0.8152197351354861,
+      "precision": 0.7636363636363637,
+      "recall": 0.7304347826086957,
+      "f1": 0.7466666666666667,
+      "positives": 115,
+      "negatives": 98
+    },
+    "OBS": {
+      "ap": 0.7818298900196807,
+      "precision": 0.38095238095238093,
+      "recall": 0.8,
+      "f1": 0.5161290322580645,
+      "positives": 20,
+      "negatives": 193
+    },
+    "ROT": {
+      "ap": 0.6684780679760722,
+      "precision": 0.5,
+      "recall": 0.6976744186046512,
+      "f1": 0.5825242718446602,
+      "positives": 43,
+      "negatives": 170
+    },
+    "UNREC": {
+      "ap": 0.8299703876523695,
+      "precision": 0.47058823529411764,
+      "recall": 0.8648648648648649,
+      "f1": 0.6095238095238096,
+      "positives": 37,
+      "negatives": 176
+    }
+  },
+  "checkpoint_sha256": "be715bd931505647e1889fa1aea56cfc38206184040246773cbd83a623b0528e",
+  "manifest_sha256": "936b63456edefd48d3827ab7ac8a67e589944bf9c0f428d7bc1593f74718c8fe",
+  "candidate": "original-seed-42",
+  "eligible_for_registration": true
+}
