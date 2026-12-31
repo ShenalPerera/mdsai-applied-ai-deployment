@@ -8,12 +8,14 @@ Extend the existing [assistive photography capstone](https://github.com/ShenalPe
 
 ## Project status
 
-**Planning and repository bootstrap only.** No model is deployed, no cloud resources have been provisioned, and no evaluation or safety tests have been run for this assignment.
+**Repository bootstrap and AWS preflight.** The student verified SageMaker/IAM listing, quotas, and a direct synthetic Bedrock invocation. An identity-only CloudFormation template and manual GitHub Actions STS test are prepared but not yet executed. No ML model is deployed, no workload infrastructure has been provisioned, and no model evaluation or application safety tests have been run.
 
 - [Project proposal](docs/proposal.md) — draft for submission; approval/status not yet confirmed.
 - [Architecture and implementation plan](docs/implementation-plan.md)
 - [Assessment evidence matrix](docs/evidence-matrix.md)
 - [Source provenance and reuse plan](docs/provenance.md)
+- [AWS preflight and Bedrock smoke-test evidence](evidence/aws-preflight-2026-12-31.md)
+- [AWS identity bootstrap instructions](infra/README.md)
 
 ## Planned repository layout
 
@@ -24,7 +26,7 @@ Extend the existing [assistive photography capstone](https://github.com/ShenalPe
 | `infra/` | Version-controlled cloud infrastructure and SageMaker pipeline |
 | `tests/` | Local evaluation-gate, inference, privacy, schema and failure tests |
 | `tests/fixtures/` | Synthetic, non-identifying test inputs |
-| `.github/workflows/` | Separate CI and approved-model deployment workflows (to be added) |
+| `.github/workflows/` | Manual OIDC smoke test; separate ML CI and approved-model deployment workflows to be added |
 | `docs/` | Proposal, architecture, technical decision note and evidence links |
 | `evidence/` | Sanitised evidence index; no raw photos or secrets |
 
